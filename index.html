@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>A Bouquet For You</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            font-family: 'Quicksand', sans-serif;
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+        
+        .bouquet-container {
+            margin-top: 8vh;
+            position: relative;
+            width: 100vw;
+            max-width: 350px;
+            height: 380px;
+            display: flex;
+            justify-content: center;
+            animation: float 4s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .blooms {
+            position: absolute;
+            bottom: 120px;
+            width: 250px;
+            height: 250px;
+            z-index: 5;
+        }
+
+        .flower {
+            font-size: 3.5rem;
+            position: absolute;
+            filter: drop-shadow(0px 5px 5px rgba(0,0,0,0.15));
+            transform-origin: center bottom;
+            animation: gentle-sway 3s ease-in-out infinite alternate;
+        }
+        
+        .leaf {
+            font-size: 2.5rem;
+            position: absolute;
+            z-index: 1;
+            filter: drop-shadow(0px 2px 3px rgba(0,0,0,0.1));
+        }
+
+        .f1 { bottom: 60px; left: 100px; z-index: 10; font-size: 4rem; animation-delay: 0s; } 
+        .f2 { bottom: 90px; left: 50px; z-index: 8; animation-delay: 0.2s; }
+        .f3 { bottom: 90px; right: 50px; z-index: 8; animation-delay: 0.4s; }
+        .f4 { bottom: 30px; left: 60px; z-index: 9; animation-delay: 0.1s; }
+        .f5 { bottom: 30px; right: 60px; z-index: 9; animation-delay: 0.3s; }
+        .f6 { bottom: 120px; left: 90px; z-index: 6; font-size: 3rem; animation-delay: 0.5s; }
+        .f7 { bottom: 110px; right: 80px; z-index: 6; font-size: 3rem; animation-delay: 0.6s; }
+        .f8 { bottom: 50px; left: 20px; z-index: 7; font-size: 2.8rem; animation-delay: 0.7s; }
+        .f9 { bottom: 50px; right: 20px; z-index: 7; font-size: 2.8rem; animation-delay: 0.8s; }
+
+        .l1 { bottom: 130px; left: 110px; transform: rotate(-15deg); }
+        .l2 { bottom: 80px; left: 10px; transform: rotate(-40deg); }
+        .l3 { bottom: 80px; right: 10px; transform: rotate(40deg); }
+        .l4 { bottom: 30px; left: 30px; transform: rotate(-60deg); }
+        .l5 { bottom: 30px; right: 30px; transform: rotate(60deg); }
+
+        @keyframes gentle-sway {
+            0% { transform: rotate(-3deg); }
+            100% { transform: rotate(3deg); }
+        }
+
+        .cone {
+            position: absolute;
+            bottom: 10px;
+            width: 140px;
+            height: 160px;
+            background: #d4a373; 
+            clip-path: polygon(0 0, 100% 0, 65% 100%, 35% 100%);
+            z-index: 15;
+            box-shadow: inset 0px 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .bow {
+            position: absolute;
+            bottom: 90px;
+            font-size: 2.5rem;
+            z-index: 20;
+            filter: drop-shadow(0px 3px 2px rgba(0,0,0,0.2));
+        }
+
+        .letter-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 25px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 400px;
+            margin: -20px auto 40px auto;
+            box-shadow: 0 15px 35px rgba(220, 180, 190, 0.4);
+            text-align: center;
+            line-height: 1.7;
+            color: #555;
+            position: relative;
+            z-index: 25;
+            border: 1px solid rgba(255,255,255,0.5);
+            backdrop-filter: blur(5px);
+        }
+        
+        .letter-card h1 {
+            color: #d65a6c;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            margin: 0 0 15px 0;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.05);
+        }
+        
+        .letter-card p {
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+        }
+
+        .signature {
+            margin-top: 25px;
+            color: #d65a6c;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bouquet-container">
+        <div class="blooms">
+            <div class="leaf l1">🌿</div>
+            <div class="leaf l2">🌿</div>
+            <div class="leaf l3">🌿</div>
+            <div class="leaf l4">🌿</div>
+            <div class="leaf l5">🌿</div>
+
+            <div class="flower f6">🌸</div>
+            <div class="flower f7">🌸</div>
+            <div class="flower f8">🌷</div>
+            <div class="flower f9">🌷</div>
+            <div class="flower f2">🌹</div>
+            <div class="flower f3">🌹</div>
+            <div class="flower f4">🌸</div>
+            <div class="flower f5">🌸</div>
+            <div class="flower f1">🌹</div> 
+        </div>
+        
+        <div class="cone"></div>
+        <div class="bow">🎀</div>
+    </div>
+
+    <div class="letter-card">
+        <h1>Dear Irene,</h1>
+        <p>I wanted to give you something special today. Since I couldn't hand these to you in person, I built this little digital bouquet just for you.</p>
+        <p>I hope these flowers bring a smile to your face and add a little brightness to your screen. You deserve it.</p>
+        <div class="signature">
+            I love you
+        </div>
+    </div>
+
+</body>
+</html>
